@@ -1,7 +1,6 @@
 "use client"
 
 import { Shader, ChromaFlow, Swirl } from "shaders/react"
-import { CustomCursor } from "@/components/custom-cursor"
 import { GrainOverlay } from "@/components/grain-overlay"
 import { MagneticButton } from "@/components/magnetic-button"
 import { useRef, useEffect, useState } from "react"
@@ -86,7 +85,6 @@ export default function Edificio9DeJulio() {
 
   return (
     <main className="relative min-h-screen w-full bg-background">
-      <CustomCursor />
       <GrainOverlay />
 
       <div
