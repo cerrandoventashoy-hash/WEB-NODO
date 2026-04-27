@@ -24,23 +24,23 @@ export function ServicesSection() {
         <div className="grid gap-8 md:grid-cols-2 md:gap-x-16 md:gap-y-12 lg:gap-x-24">
           {[
             {
+              title: "Web Interactiva",
+              description: "Experiencia Virtual para explorar el proyecto antes de construirlo, de manera interactiva, conteniendo toda la información completa en un único sitio web.",
+              direction: "top",
+            },
+            {
               title: "Renders Arquitectónicos",
               description: "Imágenes para comunicar espacios, materialidad y atmósfera.",
-              direction: "top",
+              direction: "right",
             },
             {
               title: "Recorridos Virtuales 360",
               description: "Experiencias digitales para explorar el proyecto antes de construirlo.",
-              direction: "right",
+              direction: "left",
             },
             {
               title: "Animaciones",
               description: "Videos de corta duración que transforman imágenes estáticas en experiencias dinámicas.",
-              direction: "left",
-            },
-            {
-              title: "Presentaciones Digitales",
-              description: "Piezas visuales para ordenar y comunicar desarrollos arquitectónicos e inmobiliarios.",
               direction: "bottom",
             },
           ].map((service, i) => (
