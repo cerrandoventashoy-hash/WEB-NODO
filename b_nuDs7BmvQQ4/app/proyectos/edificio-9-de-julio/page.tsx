@@ -1,7 +1,6 @@
 "use client"
 
 import { Shader, ChromaFlow, Swirl } from "shaders/react"
-import { CustomCursor } from "@/components/custom-cursor"
 import { GrainOverlay } from "@/components/grain-overlay"
 import { MagneticButton } from "@/components/magnetic-button"
 import { useRef, useEffect, useState } from "react"
@@ -86,7 +85,6 @@ export default function Edificio9DeJulio() {
 
   return (
     <main className="relative min-h-screen w-full bg-background">
-      <CustomCursor />
       <GrainOverlay />
 
       <div
@@ -166,18 +164,20 @@ export default function Edificio9DeJulio() {
           </div>
 
           {/* Interactive Presentation Iframe */}
-          <section className="mb-24">
+          <section className="relative z-20 mb-24">
             <h2 className="mb-8 font-sans text-2xl font-light text-foreground md:text-3xl">Presentación Interactiva</h2>
-            <div className="relative w-full overflow-hidden rounded-xl border border-foreground/10 bg-foreground/5 shadow-lg">
+            <div className="relative w-full overflow-hidden rounded-xl border border-foreground/10 bg-foreground/5 shadow-lg" style={{ isolation: "isolate" }}>
               {/* Mobile: vertical aspect for full appreciation */}
               <div className="block md:hidden">
                 <div className="relative aspect-[9/16]">
                   <iframe
                     src="https://9dejulio.nodoarquitecturavisual.com/"
                     title="Presentación interactiva Edificio 9 de julio"
-                    className="absolute inset-0 h-full w-full border-0"
+                    className="absolute inset-0 h-full w-full border-0 pointer-events-auto"
+                    style={{ zIndex: 100 }}
                     allowFullScreen
                     loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   />
                 </div>
               </div>
@@ -187,9 +187,11 @@ export default function Edificio9DeJulio() {
                   <iframe
                     src="https://9dejulio.nodoarquitecturavisual.com/"
                     title="Presentación interactiva Edificio 9 de julio"
-                    className="absolute inset-0 h-full w-full border-0"
+                    className="absolute inset-0 h-full w-full border-0 pointer-events-auto"
+                    style={{ zIndex: 100 }}
                     allowFullScreen
                     loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   />
                 </div>
               </div>
@@ -199,9 +201,11 @@ export default function Edificio9DeJulio() {
                   <iframe
                     src="https://9dejulio.nodoarquitecturavisual.com/"
                     title="Presentación interactiva Edificio 9 de julio"
-                    className="absolute inset-0 h-full w-full border-0"
+                    className="absolute inset-0 h-full w-full border-0 pointer-events-auto"
+                    style={{ zIndex: 100 }}
                     allowFullScreen
                     loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   />
                 </div>
               </div>
@@ -255,16 +259,18 @@ export default function Edificio9DeJulio() {
           </section>
 
           {/* Kuula 360 Tour */}
-          <section id="recorrido-360" className="mb-24 scroll-mt-32">
+          <section id="recorrido-360" className="relative z-20 mb-24 scroll-mt-32">
             <h2 className="mb-8 font-sans text-2xl font-light text-foreground md:text-3xl">Recorrido 360</h2>
-            <div className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/5 shadow-lg">
+            <div className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/5 shadow-lg" style={{ isolation: "isolate" }}>
               {/* Mobile: taller aspect for better 360 navigation */}
               <div className="block md:hidden">
                 <div className="relative aspect-[9/12]">
                   <iframe
                     src="https://kuula.co/share/collection/7MPmQ?logo=1&info=0&logosize=126&fs=1&vr=1&zoom=1&initload=0&thumbs=1&margin=10&alpha=0.60&inst=0"
-                    className="absolute inset-0 h-full w-full border-0"
+                    className="absolute inset-0 h-full w-full border-0 pointer-events-auto"
+                    style={{ zIndex: 100 }}
                     allowFullScreen
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; xr-spatial-tracking"
                   />
                 </div>
               </div>
@@ -273,8 +279,10 @@ export default function Edificio9DeJulio() {
                 <div className="relative aspect-[16/9]">
                   <iframe
                     src="https://kuula.co/share/collection/7MPmQ?logo=1&info=0&logosize=126&fs=1&vr=1&zoom=1&initload=0&thumbs=1&margin=10&alpha=0.60&inst=0"
-                    className="absolute inset-0 h-full w-full border-0"
+                    className="absolute inset-0 h-full w-full border-0 pointer-events-auto"
+                    style={{ zIndex: 100 }}
                     allowFullScreen
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; xr-spatial-tracking"
                   />
                 </div>
               </div>
@@ -282,16 +290,17 @@ export default function Edificio9DeJulio() {
           </section>
 
           {/* PDF Presentation */}
-          <section className="mb-24">
+          <section className="relative z-20 mb-24">
             <h2 className="mb-8 font-sans text-2xl font-light text-foreground md:text-3xl">Presentación</h2>
-            <div className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/5 shadow-lg">
+            <div className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/5 shadow-lg" style={{ isolation: "isolate" }}>
               {/* Mobile: taller for better document viewing */}
               <div className="block md:hidden">
                 <div className="relative" style={{ height: '70vh', minHeight: '500px' }}>
                   <iframe
                     src="https://drive.google.com/file/d/1raUU88WQGaZFa9bgxmfkpgDW2ibS_Wo5/preview"
-                    className="absolute inset-0 h-full w-full border-0"
-                    allow="autoplay"
+                    className="absolute inset-0 h-full w-full border-0 pointer-events-auto"
+                    style={{ zIndex: 100 }}
+                    allow="autoplay; fullscreen"
                   />
                 </div>
               </div>
@@ -300,8 +309,9 @@ export default function Edificio9DeJulio() {
                 <div className="relative" style={{ height: '80vh', minHeight: '600px' }}>
                   <iframe
                     src="https://drive.google.com/file/d/1raUU88WQGaZFa9bgxmfkpgDW2ibS_Wo5/preview"
-                    className="absolute inset-0 h-full w-full border-0"
-                    allow="autoplay"
+                    className="absolute inset-0 h-full w-full border-0 pointer-events-auto"
+                    style={{ zIndex: 100 }}
+                    allow="autoplay; fullscreen"
                   />
                 </div>
               </div>
